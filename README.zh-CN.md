@@ -50,6 +50,8 @@ AutoCAD 2025.1.4 和 2026.1.2 改用 .NET 10；2025–2026 模块仍以 .NET 8 �
 
 不支持 AutoCAD LT、macOS 或 Windows x86。
 
+**Windows 11 与 Smart App Control：** 游戏的 `AutoCADCS.dll` 模块没有 Authenticode 数字签名。启用 Smart App Control 后，即使校验和与官方发布版本一致，Windows 也可能阻止加载。目前暂无发布数字签名版本的计划。详情见 [issue #17](https://github.com/mihonder/AutoCAD-CS/issues/17)。
+
 ## 操作
 
 | 按键 | 功能 |

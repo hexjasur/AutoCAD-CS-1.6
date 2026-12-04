@@ -50,6 +50,8 @@ AutoCAD 2025.1.4 and 2026.1.2 move to .NET 10; the 2025–2026 module still targ
 
 AutoCAD LT, macOS and Windows x86 are outside the project's current scope.
 
+**Windows 11 and Smart App Control:** the game's `AutoCADCS.dll` modules do not have an Authenticode digital signature. With Smart App Control enabled, Windows may block them from loading even when the checksum matches the official release. A signed build is not currently planned. See [issue #17](https://github.com/mihonder/AutoCAD-CS/issues/17).
+
 ## Controls
 
 | Keys | Action |
