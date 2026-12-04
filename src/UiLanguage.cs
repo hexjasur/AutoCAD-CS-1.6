@@ -92,9 +92,9 @@ internal static class GameText
         ? language.Pick("ИГРА | F6 / Esc — отпустить мышь | WASD | Shift — шаг | Ctrl — присесть | B — купить | H — настройки | G — бросить",
                         "GAME | F6 / Esc — release mouse | WASD | Shift — walk | Ctrl — crouch | B — buy | H — settings | G — drop",
                         "游戏 | F6 / Esc — 释放鼠标 | WASD — 移动 | Shift — 慢走 | Ctrl — 蹲下 | B — 购买 | H — 游戏设置 | G — 丢弃")
-        : language.Pick("УПРАВЛЕНИЕ AUTOCAD | F6 — войти в игру | CS16STOP — закрыть игру",
-                        "AUTOCAD CONTROLS | F6 — enter game | CS16STOP — close game",
-                        "AutoCAD 操作 | F6 — 进入游戏 | CS16STOP — 关闭游戏");
+        : language.Pick("УПРАВЛЕНИЕ AUTOCAD | F6 или CS16START — старт игры | CS16STOP — выход",
+                        "AUTOCAD CONTROLS | F6 or CS16START — start game | CS16STOP — exit",
+                        "AutoCAD 操作 | F6 或 CS16START — 开始游戏 | CS16STOP — 退出");
 
     internal static string BotName(this UiLanguage language,bool isCt,int id)
         =>$"{(isCt?"CT":"T")} — {language.Pick("Бот","Bot","机器人")} {id:00}";

@@ -66,7 +66,7 @@ public static class GameDrawing
         Text(-225,-351,game.Weapon.Name,19);Text(-225,-377,game.Reload>0?Pick("Перезарядка...","Reloading...","换弹中..."):game.Weapon.Shape=="knife"?Pick("Нож","Knife","匕首"):$"{Pick("Патроны","Ammo","弹药")}: {game.Ammo} / {game.Reserve}",18);
         Text(220,-353,$"{Pick("Деньги","Money","金钱")}: {Price(game.Money)}");Text(495,-353,$"{Pick("Убийства","Kills","击杀")}: {game.Kills}");
         Table(384,362,386,35);
-        Text(398,371,game.Paused?Pick("F6, затем L — язык","F6, then L for language","按 F6 进入游戏，按 L 切换语言"):Pick("L — сменить язык","Press L to change language","按 L 切换语言"),18);
+        Text(398,371,game.Paused?Pick("В игре: L — язык","In game: L for language","游戏中按 L 切换语言"):Pick("L — сменить язык","Press L to change language","按 L 切换语言"),18);
         if(game.TeamColorOutlines&&!game.Score){Panel(-770,315,700,40);Text(-770,331,Pick("Синий — союзник, красный — враг","Blue — teammate, red — enemy","蓝色 — 队友，红色 — 敌人"),16,ink);}
         if(game.Notice.Length>0&&!game.Score&&!game.Dead&&game.Menu<0){Table(-770,-316,900,38);Text(-755,-304,game.Notice,15);}
         if(game.Rounds&&!game.Score&&game.Menu<0)
@@ -258,8 +258,9 @@ public static class GameDrawing
         }
         if(game.Paused)
         {
-            Table(-340,80,680,125);Text(-315,160,Pick("ПАУЗА — УПРАВЛЕНИЕ AUTOCAD","PAUSED — AUTOCAD CONTROLS","已暂停 — AutoCAD 操作"),25);
-            Text(-315,117,Pick("F6 — ВОЙТИ В ИГРУ","F6 — ENTER GAME","F6 — 进入游戏"),25);
+            Table(-340,65,680,155);Text(-315,180,Pick("ПАУЗА — УПРАВЛЕНИЕ AUTOCAD","PAUSED — AUTOCAD CONTROLS","已暂停 — AutoCAD 操作"),25);
+            Text(-315,140,Pick("Для старта игры нажмите F6","Press F6 to start the game","按 F6 开始游戏"),23);
+            Text(-315,105,Pick("или введите команду CS16START.","or enter the CS16START command.","或输入 CS16START 命令。"),23);
         }
     }
 }

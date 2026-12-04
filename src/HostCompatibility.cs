@@ -15,7 +15,7 @@ public sealed class HostCompatibility:IExtensionApplication
     {
         get
         {
-            string path=Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),"CS16","logs","v1.2.0",Major.ToString());
+            string path=Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),"CS16","logs","v1.2.1",Major.ToString());
             return path; // Directory creation belongs to the protected background writer.
         }
     }
@@ -37,7 +37,7 @@ public sealed class HostCompatibility:IExtensionApplication
     public void Initialize()
     {
         var editor=Acad.DocumentManager.MdiActiveDocument?.Editor;
-        editor?.WriteMessage("\nCS 1.6 v1.2.0: "+Family+". Command: CS16.\n");
+        editor?.WriteMessage("\nCS 1.6 v1.2.1: "+Family+". Command: CS16.\n");
         if(ChineseFont is null)editor?.WriteMessage("\nCS16: Chinese text requires Arial Unicode MS, Microsoft YaHei or SimSun. Install a supported Chinese font before selecting L / 3; see README.txt.\n");
     }
     public void Terminate(){ } // Walk releases native state in AutoCAD.BeginQuit.

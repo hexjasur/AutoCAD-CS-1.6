@@ -14,6 +14,7 @@ static class LanguageChecks
         var input=new PhysicalInput();
         var keys=new bool[256];
         double now=100;
+        input.GainFocus(keys,now);
         void Press(params int[] sequence)
         {
             foreach(int key in sequence)
@@ -39,7 +40,7 @@ static class LanguageChecks
             var strings=batch.Labels.Select(l=>l.Text).ToArray();
             Check(expected.All(strings.Contains),"Missing label in "+name+": "+string.Join(" / ",expected));
             string hint=snapshot.Paused
-                ? snapshot.Language.Pick("F6, затем L — язык","F6, then L for language","按 F6 进入游戏，按 L 切换语言")
+                ? snapshot.Language.Pick("В игре: L — язык","In game: L for language","游戏中按 L 切换语言")
                 : snapshot.Language.Pick("L — сменить язык","Press L to change language","按 L 切换语言");
             Check(strings.Contains(hint),"Missing language hint in "+snapshot.Language+": "+string.Join(" / ",strings));
             if(snapshot.Language!=UiLanguage.Russian)
@@ -62,7 +63,13 @@ static class LanguageChecks
             Inspect("hud",live,Pick("Здоровье: 100","Health: 100","生命: 100"));
             Inspect("reload",live with{Reload=.5},Pick("Перезарядка...","Reloading...","换弹中..."));
             Inspect("result",live with{RoundResult=Pick("ПОБЕДА CT","COUNTER-TERRORISTS WIN","反恐精英获胜"),Feed=new[]{lang.Pick("Вы","You","你")+"  >  CT 01  [DESERT EAGLE]"}},Pick("Следующий раунд через 5 секунд","Next round in 5 seconds","5 秒后进入下一回合"));
-            Inspect("paused",live with{Paused=true},Pick("F6 — ВОЙТИ В ИГРУ","F6 — ENTER GAME","F6 — 进入游戏"));
+            foreach(int size in new[]{1,2,3,4})
+            {
+                Inspect("paused-"+size,live with{Paused=true,InterfaceSize=size},
+                    Pick("Для старта игры нажмите F6","Press F6 to start the game","按 F6 开始游戏"),
+                    Pick("или введите команду CS16START.","or enter the CS16START command.","或输入 CS16START 命令。"));
+                Check(lang.Hud(false).Contains("CS16START"),"Paused HUD omitted command start");
+            }
             Inspect("freeze",game.Snapshot(),Pick("ПОДГОТОВКА РАУНДА","ROUND WARMUP","回合准备"));
             Inspect("score",live with{Score=true},lang.Pick("Вы","You","你"),Pick("DUST 2 — ТАБЛИЦА СЧЁТА","DUST 2 — SCOREBOARD","DUST 2 — 计分板"));
             Inspect("score-freeze",game.Snapshot() with{Score=true},Pick("Игрок","Player","玩家"));

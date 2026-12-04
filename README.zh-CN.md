@@ -2,9 +2,14 @@
 
 [Русский](README.md) | [English](README.en.md) | **[简体中文](README.zh-CN.md)**
 
-在 AutoCAD 中运行 CS 1.6：简化的游戏逻辑与 AutoCAD 矢量渲染。地图为 Dust 2。版本 **1.2.0**。
+在 AutoCAD 中运行 CS 1.6：简化的游戏逻辑与 AutoCAD 矢量渲染。地图为 Dust 2。当前版本为 **1.2.1**，是 1.2.0 的小幅更新。
 
-**[下载 CS 1.6 v1.2.0 — 适用于 AutoCAD 2020–2027 的完整 ZIP](https://github.com/mihonder/AutoCAD-CS/releases/download/v1.2.0/CS16-v1.2.0-AutoCAD2020-2027.zip)**
+[下载适用于 AutoCAD 2020–2027 的 1.2.1](https://github.com/mihonder/AutoCAD-CS/releases/download/v1.2.1/CS16-v1.2.1-AutoCAD2020-2027.zip) · [更新说明](https://github.com/mihonder/AutoCAD-CS/releases/latest)
+
+## 1.2.1 更新
+
+- 如果切换窗口前游戏正在运行，Alt+Tab 返回后会恢复控制。启动暂停和手动暂停状态保持不变，旧的按键和鼠标点击不会重放。
+- 输入 `CS16` 后，按 **F6** 或输入 **`CS16START`** 开始游戏。三种语言的提示均已更新。
 
 ## 1.2.0 更新
 
@@ -17,12 +22,12 @@
 
 ## 快速开始
 
-1. 点击上方链接下载 **`CS16-v1.2.0-AutoCAD2020-2027.zip`**。如果已经加载过其他版本，请在更新前完全关闭 AutoCAD。
+1. 通过上方链接下载 **`CS16-v1.2.1-AutoCAD2020-2027.zip`**。如果已经加载过其他版本，请在更新前完全关闭 AutoCAD。
 2. 完整解压压缩包，路径可以包含空格；能否加载取决于 AutoCAD 的受信任位置策略。
 3. 打开一个空白图形，在命令行输入 **`_APPLOAD`**。
 4. 选择解压目录中的 **`CS16.lsp`**，点击“加载”，然后关闭对话框。
 5. 输入 **`CS16`** 并按 Enter。
-6. 游戏以暂停状态启动，按 **F6** 开始操作。
+6. 游戏以暂停状态启动，按 **F6** 或输入 **`CS16START`** 开始游戏。
 
 默认语言为英语。**L → 1** 为俄语，**L → 2** 为英语，**L → 3** 为简体中文。
 
@@ -50,6 +55,7 @@ AutoCAD 2025.1.4 和 2026.1.2 改用 .NET 10；2025–2026 模块仍以 .NET 8 �
 | 按键 | 功能 |
 | --- | --- |
 | F6 | 捕获或释放键盘、鼠标 |
+| CS16START | 启动 CS16 后开启游戏控制 |
 | Esc | 返回菜单或暂停 |
 | 长按 Esc | 释放控制 |
 | WASD、Shift | 跑步、慢走 |

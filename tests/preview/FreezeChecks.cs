@@ -16,7 +16,7 @@ static class FreezeChecks
             Check(frame.Labels.Any(x=>x.Text.StartsWith("ROUND WARMUP")||x.Text.StartsWith("ROUND STARTS IN")),"Menu/Tab hides freeze countdown");
         Check(!Draw(0).Labels.Any(x=>x.Text=="ROUND WARMUP"),"Countdown survives live round");
         var paused=Draw(3,paused:true);
-        Check(paused.Labels.Any(x=>x.Text=="F6 — ENTER GAME")&&!paused.Labels.Any(x=>x.Text=="ROUND WARMUP"),"Pause confused with freeze countdown");
+        Check(paused.Labels.Any(x=>x.Text=="Press F6 to start the game")&&paused.Labels.Any(x=>x.Text.Contains("CS16START"))&&!paused.Labels.Any(x=>x.Text=="ROUND WARMUP"),"Pause confused with freeze countdown");
         var freezeEye=player.Eye;int shots=game.Shots;
         game.Step(.1,player,new(Fire:true));Check(!game.CanFight&&!game.CanMove&&game.Shots==shots&&player.Eye==freezeEye,"Freeze allows fighting / movement");
         for(int i=0;i<150;i++)game.Step(.02,player,new());

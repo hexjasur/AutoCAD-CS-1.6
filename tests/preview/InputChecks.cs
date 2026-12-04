@@ -6,7 +6,7 @@ static class InputChecks
     {
         void Check(bool ok,string error){if(!ok)throw new Exception(error);}
         var input=new PhysicalInput();var state=new bool[256];double now=1000;
-        input.Sample(state,now);input.Capture(true);
+        input.GainFocus(state,now);input.Capture(true);
         void Edge(int key){state[key]=true;input.Sample(state,now+=4);state[key]=false;input.Sample(state,now+=4);}
         state[0x57]=true;input.Sample(state,now+=4);
         Edge(0x31);var first=input.Read(now+4);Check(first.Held[0x57]&&first.Actions.SequenceEqual(new[]{0x31}),"W swallowed primary selection");
@@ -36,6 +36,7 @@ static class InputChecks
             int count=initial;var cursor=new CursorBalance(show=>show?++count:--count);
             cursor.Hide();Check(count<0,"Windows cursor counter remained visible");cursor.Restore();Check(count==initial&&cursor.Debt==0,"Cursor count not restored");
         }
-        Console.WriteLine("INPUT21 CHECKS PASSED: W+1/2, ordered B44, no reload repeat, bounded/expired actions, no click replay, jump/scope edges, recapture rearming, balanced cursor visibility.");
+        FocusChecks.Run();
+        Console.WriteLine("INPUT CHECKS PASSED: W+1/2, ordered B44, no reload repeat, bounded/expired actions, no click replay, jump/scope edges, recapture rearming, balanced cursor visibility.");
     }
 }
