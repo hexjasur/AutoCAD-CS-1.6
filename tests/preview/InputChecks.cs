@@ -12,6 +12,8 @@ static class InputChecks
         Edge(0x31);var first=input.Read(now+4);Check(first.Held[0x57]&&first.Actions.SequenceEqual(new[]{0x31}),"W swallowed primary selection");
         Edge(0x32);var second=input.Read(now+4);Check(second.Held[0x57]&&second.Actions.SequenceEqual(new[]{0x32}),"W swallowed pistol selection");
         Edge(0x42);Edge(0x34);Edge(0x34);Check(input.Read(now).Actions.SequenceEqual(new[]{0x42,0x34,0x34}),"B-4-4 was coalesced/reordered");
+        Edge(0x61);Edge(0x60);Edge(8);Edge(0x65);Edge(13);
+        Check(input.Read(now).Actions.SequenceEqual(new[]{0x31,0x30,8,0x35,13}),"Numeric editor lost keypad digits/Backspace/Enter");
         state[0x52]=true;for(int i=0;i<20;i++)input.Sample(state,now+=4);
         Check(input.Read(now).Actions.SequenceEqual(new[]{0x52}),"Held reload repeats");
         Check(input.Read(now+4).Actions.Length==0,"Reload replayed on next frame");state[0x52]=false;input.Sample(state,now+=4);
