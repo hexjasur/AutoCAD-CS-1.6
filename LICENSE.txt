@@ -1,5 +1,5 @@
 AUTOCAD-CS - LICENSING NOTICE
-Version 1.2.0, 2026-12-04
+Version 1.2.1, 2026-12-04
 
 This notice applies to the covered original software in this version.
 It does not retroactively change existing releases or third-party terms.

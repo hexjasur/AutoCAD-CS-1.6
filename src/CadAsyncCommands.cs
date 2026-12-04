@@ -14,10 +14,10 @@ namespace CadDustLab;
 public class Commands
 {
     private static Walk? walk;
-    private const string CommandGroup="CS16_V120";
-    [CommandMethod(CommandGroup,"CS16STOP120",CommandFlags.Modal)] public void DraftStop()=>Stop();
+    private const string CommandGroup="CS16_V121";
+    [CommandMethod(CommandGroup,"CS16STOP121",CommandFlags.Modal)] public void DraftStop()=>Stop();
     [CommandMethod(CommandGroup,"CS16",CommandFlags.Modal)] public void CombatVersion()=>Launch(true,true);
-    [CommandMethod(CommandGroup,"CS16V120",CommandFlags.Modal)] public void CompatibleVersion()=>Launch(true,true);
+    [CommandMethod(CommandGroup,"CS16V121",CommandFlags.Modal)] public void CompatibleVersion()=>Launch(true,true);
     [CommandMethod(CommandGroup,"CS16REPORT",CommandFlags.Modal)] public void Report()=>walk?.Report();
     private static void Launch(bool interactive,bool posted)
     {
@@ -27,12 +27,17 @@ public class Commands
         catch(System.Exception ex)
         {
             BestEffort.Run(()=>BestEffort.WriteLater(Path.Combine(HostCompatibility.LogDirectory,"startup.error.txt"),ex.ToString()));
-            Acad.DocumentManager.MdiActiveDocument.Editor.WriteMessage("\nCS16 start failed: "+ex.Message+". Details: %LOCALAPPDATA%/CS16/logs/v1.2.0.\n");
+            Acad.DocumentManager.MdiActiveDocument.Editor.WriteMessage("\nCS16 start failed: "+ex.Message+". Details: %LOCALAPPDATA%/CS16/logs/v1.2.1.\n");
         }
     }
     [CommandMethod(CommandGroup,"CS16STOP",CommandFlags.Modal)] public void Stop(){walk?.Dispose();walk=null;}
     [CommandMethod(CommandGroup,"CS16PAUSE",CommandFlags.Modal)] public void Pause(){walk?.TogglePause();}
     [CommandMethod(CommandGroup,"CS16RESUME",CommandFlags.Modal)] public void Resume(){walk?.Resume();}
+    [CommandMethod(CommandGroup,"CS16START",CommandFlags.Modal)] public void Start()
+    {
+        if(walk is not null){walk.Resume();return;}
+        Acad.DocumentManager.MdiActiveDocument?.Editor.WriteMessage("\nCS16: load the game with CS16 first, then press F6 or enter CS16START.\n");
+    }
 }
 
 // Every native wrapper is created, used and disposed on the CAD UI thread.
@@ -204,7 +209,7 @@ internal sealed class Walk:IDisposable
             if(player is not null)
             {
                 input=new InputCapture(doc.Window.Handle){Diagnostics=diagnostics};requestCapture=false;
-                doc.Editor.WriteMessage("\nCS16 v1.2.0: F6 capture/release. WASD move, Shift walk, Space jump, Ctrl crouch, B buy. H settings: 1 difficulty, 2 bot count, 3 team outlines, 4 interface size (1-4), 5 language, 6 mouse sensitivity. L then 1/2/3: Russian/English/Chinese. Hold Esc to release controls. CS16STOP restores drawing.\n");
+                doc.Editor.WriteMessage("\nCS16 v1.2.1: press F6 or enter CS16START to start playing. F6 releases controls. WASD move, Shift walk, Space jump, Ctrl crouch, B buy. H settings: 1 difficulty, 2 bot count, 3 team outlines, 4 interface size (1-4), 5 language, 6 mouse sensitivity. L then 1/2/3: Russian/English/Chinese. Hold Esc to release controls. CS16STOP restores drawing.\n");
             }
             pulse=new(diagnostics,()=>Tick(null,EventArgs.Empty)){DrivesFrames=posted};
             clock.Start();if(!posted)timer.Start();doc.Editor.UpdateScreen();
@@ -295,9 +300,9 @@ internal sealed class Walk:IDisposable
                 ()=>WriteLater(Path.Combine(DirectoryPath,$"error-{DateTime.UtcNow:yyyyMMdd-HHmmss-fff}.txt"),failure),
                 ()=>Save("error"),
                 ()=>doc.Editor.WriteMessage("\n"+(combat?.Language??UiLanguage.English).Pick(
-                    "CS16 остановлен из-за ошибки. Журнал, если доступен: %LOCALAPPDATA%/CS16/logs/v1.2.0.",
-                    "CS16 stopped after an error. Log, if writable: %LOCALAPPDATA%/CS16/logs/v1.2.0.",
-                    "CS16 因错误停止。日志（若可写）：%LOCALAPPDATA%/CS16/logs/v1.2.0。")+"\n"));
+                    "CS16 остановлен из-за ошибки. Журнал, если доступен: %LOCALAPPDATA%/CS16/logs/v1.2.1.",
+                    "CS16 stopped after an error. Log, if writable: %LOCALAPPDATA%/CS16/logs/v1.2.1.",
+                    "CS16 因错误停止。日志（若可写）：%LOCALAPPDATA%/CS16/logs/v1.2.1。")+"\n"));
         }
         finally
         {

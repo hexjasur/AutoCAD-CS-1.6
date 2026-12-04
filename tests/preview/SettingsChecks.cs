@@ -16,7 +16,7 @@ static class SettingsChecks
         // Use the physical-input path: multi-digit input must accumulate across
         // frames, zero is a digit here, and apply/cancel must not leak into combat.
         var physical=new PhysicalInput();var held=new bool[256];double inputTime=100;
-        physical.Capture(true);
+        physical.GainFocus(held,inputTime);physical.Capture(true);
         void Keys(params int[] keys)
         {
             foreach(int key in keys)

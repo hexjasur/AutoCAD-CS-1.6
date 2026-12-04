@@ -1,5 +1,5 @@
 AUTOCAD-CS - THIRD-PARTY NOTICE
-Version 1.2.0, 2026-12-04
+Version 1.2.1, 2026-12-04
 
 AutoCAD-CS is an unofficial, noncommercial Counter-Strike fan project by
 mihonder, created as a technical experiment and for entertainment, without

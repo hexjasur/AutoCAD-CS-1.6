@@ -2,9 +2,14 @@
 
 [Русский](README.md) | **[English](README.en.md)** | [简体中文](README.zh-CN.md)
 
-CS 1.6 in AutoCAD (a simplified CS 1.6 engine + AutoCAD’s vector renderer). Dust 2 map. Version **1.2.0**.
+CS 1.6 in AutoCAD (a simplified CS 1.6 engine + AutoCAD’s vector renderer). Dust 2 map. Current version: **1.2.1**, a small update to 1.2.0.
 
-**[Download CS 1.6 v1.2.0 — ready-to-play ZIP for AutoCAD 2020–2027](https://github.com/mihonder/AutoCAD-CS/releases/download/v1.2.0/CS16-v1.2.0-AutoCAD2020-2027.zip)**
+[Download 1.2.1 for AutoCAD 2020–2027](https://github.com/mihonder/AutoCAD-CS/releases/download/v1.2.1/CS16-v1.2.1-AutoCAD2020-2027.zip) · [Update notes](https://github.com/mihonder/AutoCAD-CS/releases/latest)
+
+## New in 1.2.1
+
+- Controls return after Alt+Tab if the game was active before switching windows. Startup and manual pauses are preserved; previous key presses and mouse clicks are not replayed.
+- After `CS16`, press **F6** or enter **`CS16START`** to start playing. The prompt is updated in all three languages.
 
 ## New in 1.2.0
 
@@ -17,12 +22,12 @@ CS 1.6 in AutoCAD (a simplified CS 1.6 engine + AutoCAD’s vector renderer). Du
 
 ## Quick start
 
-1. Download **`CS16-v1.2.0-AutoCAD2020-2027.zip`** using the link above. Fully close AutoCAD before updating if another version was loaded.
+1. Download **`CS16-v1.2.1-AutoCAD2020-2027.zip`** using the link above. Fully close AutoCAD before updating if another version was loaded.
 2. Extract the complete archive. Spaces in the path are allowed; loading depends on AutoCAD's trusted-location policy.
 3. Open a separate, blank drawing in AutoCAD and enter **`_APPLOAD`**.
 4. Select **`CS16.lsp`** from the root of the extracted archive, click “Load”, then “Close”.
 5. Enter **`CS16`** in the command line and press Enter.
-6. The game opens paused. Press **F6** to enable game controls.
+6. The game opens paused. Press **F6** or enter **`CS16START`** to start playing.
 
 The game starts in English. **L → 1** selects Russian, **L → 2** English, and **L → 3** Simplified Chinese.
 
@@ -50,6 +55,7 @@ AutoCAD LT, macOS and Windows x86 are outside the project's current scope.
 | Keys | Action |
 | --- | --- |
 | F6 | Capture or release keyboard and mouse input |
+| CS16START | Enable game controls after launching CS16 |
 | Esc | Go back in a menu or pause |
 | Hold Esc | Release input |
 | WASD, Shift | Run, walk |

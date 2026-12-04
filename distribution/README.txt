@@ -1,5 +1,13 @@
-CS 1.6 for AutoCAD — v1.2.0 — 2026-12-04
-https://github.com/mihonder/AutoCAD-CS/releases/tag/v1.2.0
+CS 1.6 for AutoCAD — v1.2.1 — 2026-12-04
+https://github.com/mihonder/AutoCAD-CS/releases/latest
+
+1.2.1 — ОБНОВЛЕНИЕ / PATCH UPDATE / 补丁更新
+- RU: После Alt+Tab управление возвращается только для ранее активной игры.
+  Для старта игры нажмите F6 или введите команду CS16START после CS16.
+- EN: Alt+Tab restores controls only if the game was previously active.
+  After CS16, press F6 or enter CS16START to start playing.
+- 简体中文：Alt+Tab 返回后，仅在切换前游戏运行时恢复控制。
+  输入 CS16 后，按 F6 或输入 CS16START 开始游戏。
 
 НОВОЕ / WHAT'S NEW / 更新
 - RU: Китайский язык; H — сложность, 1–19 ботов, цветные контуры, размер
@@ -17,7 +25,7 @@ https://github.com/mihonder/AutoCAD-CS/releases/tag/v1.2.0
 2. Распакуйте архив целиком в удобную папку, сохранив CS16.bundle и лицензии.
 3. Откройте AutoCAD и отдельный пустой чертёж.
 4. Введите _APPLOAD, выберите CS16.lsp, нажмите «Загрузить» и «Закрыть».
-5. Введите CS16. Нажмите F6, чтобы включить управление.
+5. Введите CS16. Для старта игры нажмите F6 или введите команду CS16START.
 
 Строгая политика безопасности: при SECURELOAD=2 AutoCAD загружает код только
 из доверенных расположений. DLL переносного способа извлекаются в
@@ -57,7 +65,7 @@ B — покупка; R — перезарядка; G/E — бросить/по�
 M — команда; Tab — счёт; F5 — новый раунд.
 После смерти: короткий Space — наблюдение, удержание 1,2 с — новый раунд.
 F6 или удержание Esc — освободить управление. Затем CS16STOP завершает сеанс
-и восстанавливает вид и настройки CAD. CS16PAUSE / CS16RESUME — пауза / продолжение.
+и восстанавливает вид и настройки CAD. CS16PAUSE / CS16START — пауза / включить управление.
 Настройки игры сохраняются между раундами текущего сеанса.
 
 Для полного AutoCAD 2020–2027 на Windows x64.
@@ -71,7 +79,7 @@ F6 или удержание Esc — освободить управление. 
 Шрифты не входят в пакет. Для переносного способа нужны доступная для записи
 AppData, MSXML 6 и ADODB.Stream. При ошибке загрузки смотрите историю команд F2.
 CS16.lsp содержит все модули и игровые ресурсы; загрузок из сети нет.
-Журналы, если каталог доступен: %LOCALAPPDATA%\CS16\logs\v1.2.0\.
+Журналы, если каталог доступен: %LOCALAPPDATA%\CS16\logs\v1.2.1\.
 
 Сторонний экспериментальный плагин запускается на риск пользователя
 и предоставляется «как есть», без гарантий в пределах применимого закона.
@@ -91,7 +99,7 @@ Installation and launch
 2. Extract the complete archive to a convenient folder, keeping CS16.bundle
    and the license files.
 3. Open a separate blank drawing: _APPLOAD → CS16.lsp → Load → Close.
-4. Type CS16, then press F6 to enable controls. English is selected at startup.
+4. Type CS16, then press F6 or enter CS16START to start playing. English is selected at startup.
    L → 1 Russian, 2 English, 3 Simplified Chinese.
 With SECURELOAD=2, AutoCAD only loads code from trusted locations. The portable
 loader extracts DLLs to %LOCALAPPDATA%\CS16\portable; trusting the LSP's folder
@@ -124,8 +132,8 @@ B buy; R reload; G/E drop/pick up; M team; Tab scoreboard; F5 new round.
 After death: Space switches spectator mode, mouse buttons switch bots;
 hold Space for 1.2 seconds to restart. F6 releases controls; holding Esc also
 releases them. To exit, release controls and type CS16STOP to restore CAD's
-view and settings. CS16PAUSE / CS16RESUME pause / resume.
-Logs, if writable: %LOCALAPPDATA%\CS16\logs\v1.2.0\.
+view and settings. CS16PAUSE / CS16START pause / enable game controls.
+Logs, if writable: %LOCALAPPDATA%\CS16\logs\v1.2.1\.
 For loading errors read F2 command history. Portable loading requires writable
 AppData, MSXML 6 and ADODB.Stream. Nothing is downloaded during launch.
 
@@ -153,7 +161,8 @@ for redistribution.
 1. 保存图形。如果加载过其他版本，请完全关闭 AutoCAD。
 2. 将压缩包完整解压到方便的文件夹，保留 CS16.bundle 和许可证文件。
 3. 打开单独的空白图形：_APPLOAD → CS16.lsp → 加载 → 关闭。
-4. 输入 CS16，然后按 F6 开始操作。启动时为英语；L → 1 俄语，2 英语，3 简体中文。
+4. 输入 CS16，然后按 F6 或输入 CS16START 开始游戏。
+   启动时为英语；L → 1 俄语，2 英语，3 简体中文。
 SECURELOAD=2 时 AutoCAD 仅从受信任位置加载代码。便携版将 DLL 提取到
 %LOCALAPPDATA%\CS16\portable；信任 LSP 所在目录不会自动信任这个目录。
 若加载被阻止，请关闭 AutoCAD，将整个 CS16.bundle 文件夹复制到
@@ -181,8 +190,8 @@ WASD 移动；Shift 步行；Ctrl 蹲下；Space 跳跃。
 B 购买；R 换弹；G/E 丢弃/拾取；M 队伍；Tab 计分板；F5 新回合。
 死亡后：Space 切换观战模式，鼠标左右键切换机器人，按住 Space 1.2 秒重开。
 F6 释放控制，按住 Esc 也可释放。退出时先释放控制，再输入 CS16STOP，
-恢复 AutoCAD 的视图和设置。CS16PAUSE / CS16RESUME 暂停 / 继续。
-日志（目录可写时）：%LOCALAPPDATA%\CS16\logs\v1.2.0\。
+恢复 AutoCAD 的视图和设置。CS16PAUSE / CS16START 暂停 / 开启游戏控制。
+日志（目录可写时）：%LOCALAPPDATA%\CS16\logs\v1.2.1\。
 加载失败请按 F2 查看命令历史。便携方式需要可写的 AppData、MSXML 6 和 ADODB.Stream。
 启动时不从网络下载内容。
 
